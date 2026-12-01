@@ -1,4 +1,5 @@
 import java.math.BigInteger
+import java.nio.file.Path
 import java.security.MessageDigest
 import kotlin.io.path.Path
 import kotlin.io.path.readText
@@ -6,7 +7,10 @@ import kotlin.io.path.readText
 /**
  * Reads lines from the given input txt file.
  */
-fun readInput(name: String) = Path("src/$name.txt").readText().trim().lines()
+fun readInput(name: String, sample: Boolean = true): List<String> {
+    val path = if (sample) Path("sample/$name") else Path("real/$name")
+    return path.readText().trim().lines()
+}
 
 /**
  * Converts string to md5 hash.

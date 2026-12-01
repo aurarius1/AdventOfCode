@@ -1,21 +1,17 @@
-fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
-    }
+object Day01 : Day<Long, Long>(1) {
+    override val sampleAnswer1: Long = 186276
+    override val sampleAnswer2: Long = 193050
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
+    private fun processInput(input: List<String>, order: Comparator<Int>): Long =
+        input.groupingBy { it }.eachCount().entries
+            .sortedWith(compareBy(order) { it.value })
+            .take(3)
+            .fold(1L) { acc, entry -> acc * entry.key.toLong() }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
 
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
+    override fun part1(input: List<String>) = processInput(input, reverseOrder())
+
+
+    override fun part2(input: List<String>) = processInput(input, naturalOrder())
 }
