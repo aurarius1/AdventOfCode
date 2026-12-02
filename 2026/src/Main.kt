@@ -3,6 +3,7 @@ import kotlin.system.exitProcess
 /** Register each new day here. */
 private val days: Map<Int, Day<*, *>> = listOf(
     Day01,
+    Day02
 ).associateBy { it.number }
 
 private const val USAGE = """Usage: [all | <day>...] [--sample]
@@ -40,7 +41,7 @@ fun main(args: Array<String>) {
             continue
         }
         try {
-            day.run(sample)
+            if (!day.run(sample)) failed = true
         } catch (e: Throwable) {
             // keep going so one broken day doesn't hide the others
             println("Day ${number.toString().padStart(2, '0')} FAILED: ${e.message ?: e}")
