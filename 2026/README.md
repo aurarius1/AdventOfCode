@@ -59,7 +59,7 @@ After you create a new project based on the current template repository using th
 ├── gradle*                 Gradle wrapper files
 └── src
     ├── Day01.kt            An empty implementation for the first AoC day
-    ├── Utils.kt            A set of utility methods shared across your days
+    ├── utils.kt            A set of utility methods shared across your days
     │                       
     │                       (create those files manually)
     ├── Day01.txt           An empty file for the Day 01 input data

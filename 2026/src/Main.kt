@@ -3,7 +3,9 @@ import kotlin.system.exitProcess
 /** Register each new day here. */
 private val days: Map<Int, Day<*, *>> = listOf(
     Day01,
-    Day02
+    Day02,
+    Day03,
+    Day04
 ).associateBy { it.number }
 
 private const val USAGE = """Usage: [all | <day>...] [--sample]

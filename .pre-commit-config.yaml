@@ -3,6 +3,7 @@ repos:
     rev: 0.7.2
     hooks:
       - id: aoc-tiles
+        language_version: python3.12
         # Optionally use these arguments. Auto add tiles to git adds the tiles to git,
         # possibly amends your commit by creating the tile images and updating the README.
         # Language sorting shows the preference of the order of the languages to use.
