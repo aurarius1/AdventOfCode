@@ -5,7 +5,8 @@ private val days: Map<Int, Day<*, *>> = listOf(
     Day01,
     Day02,
     Day03,
-    Day04
+    Day04,
+    Day05
 ).associateBy { it.number }
 
 private const val USAGE = """Usage: [all | <day>...] [--sample]
